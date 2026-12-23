@@ -20,8 +20,10 @@ This article is focused on git GUIs for Mac OS X running 10.5 or greater. As I f
 <h2>GitX</h2>
 GitX is one of the most popular open-sourced Git GUI for the Mac. Subsequently it has been the source of numerous forks. Here's three of the best forks I know about.
 <h2><a href="http://gitx.frim.nl/">GitX - Pieter</a></h2>
-<img src="/images/posts/2012/01/GitX-pieter01.png" />
-<img src="/images/posts/2012/01/GitX-pieter02.png" />
+
+![](../../../assets/images/posts/2012/01/GitX-pieter01.png)
+
+![](../../../assets/images/posts/2012/01/GitX-pieter02.png)
 
 The first GitX version released was created by <em>pieter</em> on his GitHub account. This version is highly stable however it lacks two very important things: features and active development. The last time this version of GitX was updated was on <a href="https://github.com/pieter/gitx/commits/master">Oct 2nd, 2009.</a> Due to the lack of a development cycle the UI has begun to show its age. To toggle between viewing your history and staging a commit isn't as intuitive as other git GUI clients. This version is quite minimal in that regard: you can view your history, stage commits, and commit.
 
@@ -36,9 +38,12 @@ No active development
 Non-intuitive UI
 
 <h2><a href="http://gitx.laullon.com/">GitX (L)</a></h2>
-<img src="/images/posts/2012/01/GitX-l01.png" />
-<img src="/images/posts/2012/01/GitX-l02.png" />
-<img src="/images/posts/2012/01/GitX-l03.png" />
+
+![](../../../assets/images/posts/2012/01/GitX-l01.png)
+
+![](../../../assets/images/posts/2012/01/GitX-l02.png)
+
+![](../../../assets/images/posts/2012/01/GitX-l03.png)
 
 This is one of the more popular GitX forks available. It was my client of choice until I discovered one big problem this fork has: it runs very slow with large repos. When I first began using GitX (L) my repos were small enough that it ran fine. However as soon as my repo grew this fork couldn't keep up. Every time I'd refresh my history of commits I'd have to wait upwards of 30 seconds for it to finish scanning my log history.
 
@@ -70,9 +75,12 @@ Very fast loading of large repos
 Removed UI view of how many ahead or behind your branch is of a remote branch
 
 <h2><a href="http://gitboxapp.com/">Gitbox</a></h2>
-<img src="/images/posts/2012/01/Gitbox-01.png" />
-<img src="/images/posts/2012/01/Gitbox-02.png" />
-<img src="/images/posts/2012/01/Gitbox-03.png" />
+
+![](../../../assets/images/posts/2012/01/Gitbox-01.png)
+
+![](../../../assets/images/posts/2012/01/Gitbox-02.png)
+
+![](../../../assets/images/posts/2012/01/Gitbox-03.png)
 
 Gitbox prides itself on its minimalism. The UI is calm but plain, with few buttons available to push, allowing you to focus on your commit history and staging. It doesn't have a built in diff app so by default it makes use of FileMerge but is compatible with a range of 3rd-party diff applications. Most of what you see in Gitbox is fairly easy to do in a CLI, however if you must have a GUI for those tasks then Gitbox is the GUI for you.
 
@@ -90,8 +98,10 @@ Features hidden in dropdown boxes
 Not enough UI features to justify GUI
 
 <h2><a href="http://www.git-tower.com/">Tower</a></h2>
-<img src="/images/posts/2012/01/tower-01.png" />
-<img src="/images/posts/2012/01/tower-02.png" />
+
+![](../../../assets/images/posts/2012/01/tower-01.png)
+
+![](../../../assets/images/posts/2012/01/tower-02.png)
 
 Tower is one of the more full-featured git GUI clients available. Nearly everything that you would want to do with git you can do with Tower. This makes for a very powerful GUI however one that can be intimidating on first blush. Each screen has a lot going on as it seems that the creators of Tower tried to implement nearly everything you could do with git in the CL with a GUI. This makes for screens bursting with buttons and tabs and tables of information. If you really don't like the CL then Tower is a suitable choice for you.
 
@@ -108,8 +118,10 @@ Crowded UI
 Lots of buttons
 
 <h2><a href="http://www.sourcetreeapp.com/">SourceTree</a></h2>
-<img src="/images/posts/2012/01/sourcetree-01.png" />
-<img src="/images/posts/2012/01/sourcetree-02.png" />
+
+![](../../../assets/images/posts/2012/01/sourcetree-01.png)
+
+![](../../../assets/images/posts/2012/01/sourcetree-02.png)
 
 This GUI is another full-featured one that rivals Tower. Where it differs significantly is the price: SourceTree is freely available in the Mac App store. That's a nice convenience that makes installing this GUI a breeze. Another nice feature of SourceTree is it is able to load Mercurial repositories alongside git repositories. Like Tower you can do almost anything through SourceTree that you can do through the git CL client. SourceTree also has a lot of buttons in its UI however I found these UI elements to be more intuitive than Tower's. SourceTree makes a lot of things automatic and easy to use, making it one of the best choices for a git newbie.
 

@@ -17,7 +17,7 @@ Since I missed these features so much I took the plunge and created my first Ato
 
 ### Introducing [tree-view-extended](https://atom.io/packages/tree-view-extended)
 
-[![](/images/posts/2017/tree-view-extended.png)](https://atom.io/packages/tree-view-extended)
+[![](../../../assets/images/posts/2017/tree-view-extended.png)](https://atom.io/packages/tree-view-extended)
 
 This package adds both of the features that Nuclide provides without the extra weight of Nuclide. You can add a list of all your open files and a list of all your git modified files.
 

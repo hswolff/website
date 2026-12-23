@@ -24,6 +24,7 @@ export default [
       ecmaVersion: 'latest',
       sourceType: 'module',
       globals: {
+        URL: 'readonly',
         window: 'readonly',
         document: 'readonly',
         navigator: 'readonly',

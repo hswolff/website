@@ -1,58 +1,23 @@
 ---
+import type { GetStaticPaths } from 'astro';
 import { type CollectionEntry, getCollection } from 'astro:content';
-import Blog from '@layouts/Blog.astro';
 import BlogDetail from '@layouts/BlogDetail.astro';
-import getSortedPosts from '@utils/getSortedPosts';
-import getPageNumbers from '@utils/getPageNumbers';
 import slugify from '@utils/slugify';
-import { SITE } from '@config';
 
 export interface Props {
   post: CollectionEntry<'blog'>;
 }
 
-export async function getStaticPaths() {
+export const getStaticPaths = (async () => {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
 
-  const postResult = posts.map(post => ({
+  return posts.map(post => ({
     params: { slug: slugify(post.data) },
     props: { post },
   }));
+}) satisfies GetStaticPaths;
 
-  const pagePaths = getPageNumbers(posts.length).map(pageNum => ({
-    params: { slug: String(pageNum) },
-  }));
-
-  return [...postResult, ...pagePaths];
-}
-
-const { slug } = Astro.params;
 const { post } = Astro.props;
-
-const posts = await getCollection('blog');
-
-const sortedPosts = getSortedPosts(posts);
-
-const totalPages = getPageNumbers(sortedPosts.length);
-
-const currentPage =
-  slug && !isNaN(Number(slug)) && totalPages.includes(Number(slug))
-    ? Number(slug)
-    : 0;
-const lastPost = currentPage * SITE.postPerPage;
-const startPost = lastPost - SITE.postPerPage;
-
-const paginatedPosts = sortedPosts.slice(startPost, lastPost);
 ---
 
-{
-  post ? (
-    <BlogDetail post={post} />
-  ) : (
-    <Blog
-      posts={paginatedPosts}
-      pageNum={currentPage}
-      totalPages={totalPages.length}
-    />
-  )
-}
+<BlogDetail post={post} />

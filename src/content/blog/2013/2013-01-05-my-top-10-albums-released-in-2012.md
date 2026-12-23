@@ -36,35 +36,35 @@ tags:
 
 <h3>10. A Silent Film, <em>Sand &amp; Snow</em></h3>
 
-<p><img src="/images/posts/2013/01/a-silent-film_sand-and-snow-150x150.jpg" alt="a-silent-film_sand-and-snow" width="150" height="150" class="alignleft size-thumbnail wp-image-2525" /> Every bit a pop album, this album contains one of my favorite songs from 2012, <em>Danny, Dakota &amp; the Wishing Well</em>. Wonderfully catchy and light-hearted I find myself throwing this album on whenever I want to just relax and enjoy some clear-headed pop. Clearly influenced by Coldplay and other modern pop acts, A Silent Film stands tall thanks to their solid production and well written lyrics.</p>
+![a-silent-film_sand-and-snow](../../../assets/images/posts/2013/01/a-silent-film_sand-and-snow-150x150.jpg) Every bit a pop album, this album contains one of my favorite songs from 2012, <em>Danny, Dakota &amp; the Wishing Well</em>. Wonderfully catchy and light-hearted I find myself throwing this album on whenever I want to just relax and enjoy some clear-headed pop. Clearly influenced by Coldplay and other modern pop acts, A Silent Film stands tall thanks to their solid production and well written lyrics.
 
 <h3>9. The Shins, <em>Port of Morrow</em></h3>
 
-<p><img src="/images/posts/2013/01/The_Shins_-_Port_of_Morrow-150x150.jpg" alt="The_Shins_-_Port_of_Morrow" width="150" height="150" class="alignleft size-thumbnail wp-image-2526" /> It's been five years since the previous Shins album. Five years is a long time, especially in the music industry. However I think those five years served The Shins well. <em>Port of Morrow</em> felt like a coming home party, returning to the sound of earlier Shins records. A welcome addition to their catalog and the sounds of 2012.</p>
+![The_Shins_-_Port_of_Morrow](../../../assets/images/posts/2013/01/The_Shins_-_Port_of_Morrow-150x150.jpg) It's been five years since the previous Shins album. Five years is a long time, especially in the music industry. However I think those five years served The Shins well. <em>Port of Morrow</em> felt like a coming home party, returning to the sound of earlier Shins records. A welcome addition to their catalog and the sounds of 2012.
 
 <h3>8. The Walkmen, <em>Heaven</em></h3>
 
-<p><img src="/images/posts/2013/01/Thewalkmen_heaven-150x150.jpg" alt="Thewalkmen_heaven" width="150" height="150" class="alignleft size-thumbnail wp-image-2527" /> The Walkmen are getting old. That's what this album told me. Their sound is softer, calmer. It's serene by Walkmen standards, erring on the side of serenity as opposed to chaos. It was not a surprise to hear this side of The Walkmen as their previous albums have been consistently leaning this way, however I think it is on <em>Heaven</em> that they found the musical sound they have been searching for.</p>
+![Thewalkmen_heaven](../../../assets/images/posts/2013/01/Thewalkmen_heaven-150x150.jpg) The Walkmen are getting old. That's what this album told me. Their sound is softer, calmer. It's serene by Walkmen standards, erring on the side of serenity as opposed to chaos. It was not a surprise to hear this side of The Walkmen as their previous albums have been consistently leaning this way, however I think it is on <em>Heaven</em> that they found the musical sound they have been searching for.
 
 <h3>7. Grizzly Bear, <em>Shields</em></h3>
 
-<p><img src="/images/posts/2013/01/GrizzlyBearShields-150x150.jpg" alt="GrizzlyBearShields" width="150" height="150" class="alignleft size-thumbnail wp-image-2528" /> <em>Shields</em> safely and confidently continues Grizzly Bear's string of successful albums. This album is more polished and accessible than their previous efforts however the core sound of Grizzly Bear remains strong and alive. As a fan of Grizzly Bear I was not disappointed and was overjoyed to listen to this album on repeat for weeks.</p>
+![GrizzlyBearShields](../../../assets/images/posts/2013/01/GrizzlyBearShields-150x150.jpg) <em>Shields</em> safely and confidently continues Grizzly Bear's string of successful albums. This album is more polished and accessible than their previous efforts however the core sound of Grizzly Bear remains strong and alive. As a fan of Grizzly Bear I was not disappointed and was overjoyed to listen to this album on repeat for weeks.
 
 <h3>6. Solange, <em>True</em></h3>
 
-<p><img src="/images/posts/2013/01/solangetrue-150x150.jpg" alt="solangetrue" width="150" height="150" class="alignleft size-thumbnail wp-image-2529" /> Introduced to me late in 2012 Solange's second album is an unapologetic pop album that will have you dancing. Appropriately and accurately comparable to an old Madonna record, this album draws from the sounds of R&amp;B to create songs that will have you bopping along as it sings to your heart.</p>
+![solangetrue](../../../assets/images/posts/2013/01/solangetrue-150x150.jpg) Introduced to me late in 2012 Solange's second album is an unapologetic pop album that will have you dancing. Appropriately and accurately comparable to an old Madonna record, this album draws from the sounds of R&amp;B to create songs that will have you bopping along as it sings to your heart.
 
 <p>If anything else I urge you to listen to <em>Losing You</em>, the first track off the album. And once you've finished your fifth listen go watch the video and dance along with Solange.</p>
 
 <h3>5. Divine Fits, <em>A Thing Called Divine Fits</em></h3>
 
-<p><img src="/images/posts/2013/01/divine-fits-150x150.jpg" alt="divine-fits" width="150" height="150" class="alignleft size-thumbnail wp-image-2530" /> This album almost snuck under my radar. A side project of the lead singer of Spoon and band members of Wolf Parade this album reminded me how great Spoon is, how much I want a new Spoon album, and what a great rock album sounds like.</p>
+![divine-fits](../../../assets/images/posts/2013/01/divine-fits-150x150.jpg) This album almost snuck under my radar. A side project of the lead singer of Spoon and band members of Wolf Parade this album reminded me how great Spoon is, how much I want a new Spoon album, and what a great rock album sounds like.
 
 <p>I would not have thought to mix the sounds of Spoon and Wolf Parade however Divine Fits is living proof that the result is wonderful. Combining the pop of a Spoon song with the growl of Wolf Parade has resulted in an album of tracks that delighted the alternative rocker in me. I don't expect to ever hear a Divine Fits song on FM Radio however I do expect and have already witnessed it played to wonderful effect on XM.</p>
 
 <h3>4. Kendrick Lamar, <em>good kid, m.A.A.d city</em></h3>
 
-<p><img src="/images/posts/2013/01/KendrickGKMC-150x150.jpg" alt="KendrickGKMC" width="150" height="150" class="alignleft size-thumbnail wp-image-2531" /> I don't know how I found out about Kendrick Lamar. However his album quickly shot to the top of my list. A solid rap album with a swagger that I had been missing all year.</p>
+![KendrickGKMC](../../../assets/images/posts/2013/01/KendrickGKMC-150x150.jpg) I don't know how I found out about Kendrick Lamar. However his album quickly shot to the top of my list. A solid rap album with a swagger that I had been missing all year.
 
 <p>The production on each track matches the snarl of the M.C., propelling each track forward, getting you to bob along no matter what you're doing.</p>
 
@@ -72,7 +72,7 @@ tags:
 
 <h3>3. Father John Misty, <em>Fear Fun</em></h3>
 
-<p><img src="/images/posts/2013/01/Fearfunfatherjohnmisty-150x150.jpg" alt="Fearfunfatherjohnmisty" width="150" height="150" class="alignleft size-thumbnail wp-image-2532" /> J. Tillman (aka Father John Misty) used to be the drummer of Fleet Foxes. He left Fleet Foxes last year to pursue his own musical career and since then I have been waiting to listen to what he would release. It wasn't so much my faith in Tillman that perked my attention but more so my love of Fleet Foxes.</p>
+![Fearfunfatherjohnmisty](../../../assets/images/posts/2013/01/Fearfunfatherjohnmisty-150x150.jpg) J. Tillman (aka Father John Misty) used to be the drummer of Fleet Foxes. He left Fleet Foxes last year to pursue his own musical career and since then I have been waiting to listen to what he would release. It wasn't so much my faith in Tillman that perked my attention but more so my love of Fleet Foxes.
 
 <p>With the release of <em>Fear Fun</em> I was not disappointed. It's a wonderful folk album that rollicks along its path, retaining many elements of a Fleet Foxes album while expanding to flesh out what a Father John Misty album sounds like.</p>
 
@@ -80,7 +80,7 @@ tags:
 
 <h3>2. alt-J (∆), <em>An Awesome Wave</em></h3>
 
-<p><img src="/images/posts/2013/01/Alt-J_-_An_Awesome_Wave-150x150.png" alt="Alt-J_-_An_Awesome_Wave" width="150" height="150" class="alignleft size-thumbnail wp-image-2533" /> Until the <a href="http://www.mercuryprize.com/aoty/shortlist.php">Mercury Prize</a> announced this album as the winner I had no idea this band existed. I'm glad I decided to check them out because their album is a marvelous breath of fresh air.</p>
+![Alt-J_-_An_Awesome_Wave](../../../assets/images/posts/2013/01/Alt-J_-_An_Awesome_Wave-150x150.png) Until the <a href="http://www.mercuryprize.com/aoty/shortlist.php">Mercury Prize</a> announced this album as the winner I had no idea this band existed. I'm glad I decided to check them out because their album is a marvelous breath of fresh air.
 
 <p>The vocalist that sings on each song has a very unusual voice. He half mumbles and sings each song, giving alt-J a highly unique sound that makes all of their songs instantly recognizable.</p>
 
@@ -88,7 +88,7 @@ tags:
 
 <h3>1. Frank Ocean, <em>channel ORANGE</em></h3>
 
-<p><img src="/images/posts/2013/01/Channel_ORANGE-150x150.jpg" alt="Channel_ORANGE" width="220" height="220" class="alignleft size-full wp-image-2534" /> When this album was first released I ignored it. I didn't know who this Frank Ocean guy was nor why I should care about him. I'd like to go back in time to smack my former ignorant self.</p>
+![Channel_ORANGE](../../../assets/images/posts/2013/01/Channel_ORANGE-150x150.jpg) When this album was first released I ignored it. I didn't know who this Frank Ocean guy was nor why I should care about him. I'd like to go back in time to smack my former ignorant self.
 
 <p>Frank Ocean's debut album instantly became a classic. There isn't one track on the album worse than a 6, with multiple tracks perfect 10/10s.</p>
 

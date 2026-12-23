@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import { type CollectionEntry, getCollection } from 'astro:content';
+import Blog from '@layouts/Blog.astro';
+import getSortedPosts from '@utils/getSortedPosts';
+import { SITE } from '@config';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = getSortedPosts(await getCollection('blog'));
+
+  return paginate(posts, { pageSize: SITE.postPerPage });
+}) satisfies GetStaticPaths;
+
+export interface Props {
+  page: Page<CollectionEntry<'blog'>>;
+}
+
+const { page } = Astro.props;
+---
+
+<Blog page={page} />

@@ -19,7 +19,7 @@ Amidst these debates we talked to existing clients. A lot. We wanted to know how
 
 # Part 2: Design
 
-![](/images/posts/2014/Jul/design.jpg)
+![](../../../assets/images/posts/2014/Jul/design.jpg)
 As we were assessing the type of data our clients needed, we also began to design our version of _better_.
 
 [We'd create one mock-up, show it around, gather feedback, and iterate. ](http://tomgermeau.com/2014/02/how-designers-can-create-interactive-prototypes-with-illustrator/) We'd see what worked in a design and what didn’t. We'd toss out the bad, toss out some of the good, and try again. We moved swiftly, for time was against us.
@@ -38,7 +38,7 @@ To our relief our planning paid off. The data worked and made sense. From there 
 
 # Part 4: Launch
 
-![](/images/posts/2014/Jul/launch.png)
+![](../../../assets/images/posts/2014/Jul/launch.png)
 With the launch of our MVP looming we knew we’d have to start making some hard decisions. Everything we wanted to include for the first version would not fit, so out came the knife as we looked to see what we could cut away.
 
 Delicately we began to inspect what was left. We began to weigh things, deciding what were show-stopping features or essential functionalities that had to make it for the launch, versus things that would be fine to include afterwards. We’d see which features would be more ‘expensive’ to complete. At this stage the only currency we traded in was time, with everything balanced between time to complete versus its impact on the product.

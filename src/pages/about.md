@@ -12,10 +12,7 @@ I currently live in New York City with my wife and son. We've been in NYC for ov
 
 During the day I [work](http://www.linkedin.com/in/hswolff 'LinkedIn') at [MongoDB](http://mongodb.com/) where I'm a Lead Engineer, leading a team of engineers to make coffee into code. It's an overused expression, but some days it truly feels as simple as that.
 
-<img
-    src="/images/profile.jpg"
-    alt="Harry Wolff Profile"
-/>
+![Harry Wolff Profile](../assets/images/profile.jpg)
 
 <!-- I'm pretty damn social, so you can find me on most social networks. Such as: -->
 

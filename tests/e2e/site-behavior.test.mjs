@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
-const dist = path.join(root, 'dist');
+const dist = path.join(root, 'dist/client');
 const blogRoot = path.join(root, 'src/content/blog');
 
 function read(relativePath) {
@@ -160,6 +160,18 @@ describe('static site e2e behavior', () => {
       assert.match(html, /property="og:type" content="article"/);
       assert.match(html, new RegExp(`href="/blog/category/${data.category}/"`));
       assert.match(html, /min read/);
+
+      const ogImage = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+      assertDistFile(
+        decodeURIComponent(new URL(ogImage).pathname).slice(1),
+        `${data.title} has a social image that exists`
+      );
+      // Comments hydrate, and each post gets its own thread
+      assert.match(html, /<astro-island[^>]*Disqus[^>]*client="visible"/);
+      assert.ok(
+        html.includes(`https://hswolff.com/blog/${data.postSlug}/&quot;`),
+        `${data.title} passes its own URL to Disqus`
+      );
     }
   });
 
@@ -175,6 +187,12 @@ describe('static site e2e behavior', () => {
     for (let page = 2; page <= totalPages; page += 1) {
       assertDistFile(`blog/${page}/index.html`);
     }
+
+    assert.match(
+      readDist('blog/1/index.html'),
+      /http-equiv="refresh"[^>]*\/blog\//
+    );
+    assert.doesNotMatch(readDist('sitemap-0.xml'), /\/blog\/1\//);
 
     const firstPage = readDist('blog/index.html');
     assert.match(firstPage, /aria-label="Pagination"/);
@@ -214,6 +232,24 @@ describe('static site e2e behavior', () => {
     assert.match(html, /Search any article/);
     assert.match(html, /SearchBar/);
     assert.match(html, /client/);
+  });
+
+  it('every local image referenced by a page exists in the build', () => {
+    const pages = readdirSync(dist, { recursive: true }).filter(file =>
+      file.endsWith('.html')
+    );
+
+    for (const page of pages) {
+      const html = readDist(page).replace(/<!--[\s\S]*?-->/g, '');
+      for (const [, src] of html.matchAll(/<img[^>]*?\ssrc="(\/[^"]+)"/g)) {
+        assertDistFile(
+          decodeURIComponent(
+            src.replaceAll('&#38;', '&').replaceAll('&#39;', "'")
+          ).slice(1),
+          `${page} references ${src}`
+        );
+      }
+    }
   });
 
   it('RSS, robots, and sitemap keep the site discoverable', () => {
@@ -265,7 +301,8 @@ describe('static site e2e behavior', () => {
 
     const contact = readDist('about/contact/index.html');
     assert.match(contact, /Want to get in touch/);
-    assert.match(contact, /form-name/);
+    assert.match(contact, /name="email"/);
+    assert.match(contact, /name="message"/);
 
     const talks = readDist('about/talks/index.html');
     assert.match(talks, /talk at a couple of conferences and Meetups/);

@@ -21,15 +21,15 @@ tags:
 
 <h2><a href="https://github.com/SublimeText/TrailingSpaces">TrailingSpaces</a></h2>
 
-<p><img src="/images/posts/2013/08/trailing-spaces-300x75.png" alt="trailing-spaces" width="300" height="75" class="alignleft size-medium wp-image-2697" />
-Just like shining a black light into dusty corners, Trailing Spaces will highlight every instance of extraneous whitespace.  In glorious neon pink, you'll see all your old code come alive in ways you never thought possible.</p>
+![trailing-spaces](../../../assets/images/posts/2013/08/trailing-spaces.png)
+Just like shining a black light into dusty corners, Trailing Spaces will highlight every instance of extraneous whitespace. In glorious neon pink, you'll see all your old code come alive in ways you never thought possible.
 
 <p>After you install this package you'll understand why I get so upset when I see trailing white spaces left in code.  Whereas they are invisible without this package, they are a hideous eye sore with it.  Lighting ablaze every offender in its neon pink glare.</p>
 
 <h2><a href="https://github.com/SublimeLinter/SublimeLinter">SublimeLinter</a></h2>
 
-<p><img src="/images/posts/2013/08/linting-300x129.png" alt="linting" width="300" height="129" class="alignleft size-medium wp-image-2699" />
-Instantaneous linting is a friend you wish you had years ago.  Keeping you honest with each line of code you write, SublimeLinter will continuously check your code to see if it is staying inline with best coding practices.  For Python that's PEP8, for JavaScript that's JSHint.  Along with best practices it'll also point out when you're doing something wrong.</p>
+![linting](../../../assets/images/posts/2013/08/linting.png)
+Instantaneous linting is a friend you wish you had years ago. Keeping you honest with each line of code you write, SublimeLinter will continuously check your code to see if it is staying inline with best coding practices. For Python that's PEP8, for JavaScript that's JSHint. Along with best practices it'll also point out when you're doing something wrong.
 
 <p>It's a loving whisper that alerts you that you left a trailing argument in a function you wrote.  You needed that argument parameter before, but after a quick refactor it became unused.  SublimeLinter is there to kindly point these things out.</p>
 

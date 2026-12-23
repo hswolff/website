@@ -13,7 +13,7 @@ Believe it or not this was my first true conference talk of 2019! What fun!
 
 Had a great crowd show up for my talk. It was in the middle of the morning on the first day which turned out to be a great time to get high attendance.
 
-![](/images/posts/2019/react-alicante.jpeg)
+![](../../../assets/images/posts/2019/react-alicante.jpeg)
 
 My talk was called _Evergreen Legacy Applications_, here was the summary:
 

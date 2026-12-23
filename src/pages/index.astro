@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import profileImage from '@assets/images/profile.jpg';
 import { getCollection } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
 import Header from '@components/Header.astro';
@@ -42,11 +44,12 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
         </div>
 
         <div class="mt-4 sm:my-auto">
-          <img
-            src="/images/profile.jpg"
+          <Image
+            src={profileImage}
             alt="Harry Wolff Profile"
+            priority
             width={LOGO_IMAGE.width}
-            height={LOGO_IMAGE.height}
+            height={LOGO_IMAGE.width}
           />
         </div>
       </div>

@@ -1,82 +1,118 @@
-import React from 'react';
+import { actions, isInputError } from 'astro:actions';
+import { useState, type FormEvent } from 'react';
 
-const encode = data => {
-  return Object.keys(data)
-    .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
-    .join('&');
-};
+type Status = 'idle' | 'sending' | 'sent';
+type FieldErrors = Partial<Record<'name' | 'email' | 'message', string[]>>;
 
-export default class ContactForm extends React.Component {
-  state = { name: '', email: '', message: '', submitted: false };
+const inputClass =
+  'mt-1 block w-full rounded border border-skin-line bg-skin-fill p-2 focus:border-skin-accent focus:outline-none';
 
-  handleSubmit = e => {
-    fetch('/?no-cache=1', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: encode({
-        'form-name': 'contact',
-        // ..._.omit(this.state, ['submitted']),
-      }),
-    })
-      .then(() => this.setState({ submitted: true }))
-      .catch(error => alert(error));
+export default function ContactForm() {
+  const [status, setStatus] = useState<Status>('idle');
+  const [formError, setFormError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
-    e.preventDefault();
-  };
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
 
-  handleChange = e => this.setState({ [e.target.name]: e.target.value });
+    setStatus('sending');
+    setFormError('');
+    setFieldErrors({});
 
-  render() {
-    const { name, email, message, submitted } = this.state;
-    if (submitted) {
-      return <span>Success. Thank you!</span>;
+    try {
+      const { error } = await actions.contact(formData);
+      if (!error) {
+        setStatus('sent');
+        return;
+      }
+      if (isInputError(error)) setFieldErrors(error.fields);
+      else setFormError(error.message);
+    } catch {
+      setFormError('Your message could not be sent. Please try again later.');
     }
-    return (
-      <form
-        name="contact"
-        onSubmit={this.handleSubmit}
-        data-netlify="true"
-        data-netlify-honeypot="bot-field"
-      >
-        <input type="hidden" name="form-name" value="contact" />
-        <input type="hidden" name="bot-field" />
-
-        <p>
-          <label>
-            Name:{' '}
-            <input
-              type="text"
-              name="name"
-              value={name}
-              onChange={this.handleChange}
-            />
-          </label>
-        </p>
-        <p>
-          <label>
-            Email:{' '}
-            <input
-              type="email"
-              name="email"
-              value={email}
-              onChange={this.handleChange}
-            />
-          </label>
-        </p>
-        <p>
-          <label>
-            <textarea
-              name="message"
-              placeholder="Message"
-              value={message}
-              onChange={this.handleChange}
-            />
-          </label>
-        </p>
-        <p>
-          <button type="submit">Send</button>
-        </p>
-      </form>
-    );
+    setStatus('idle');
   }
+
+  if (status === 'sent') {
+    return <p role="status">Success. Thank you!</p>;
+  }
+
+  const errorFor = (field: keyof FieldErrors) =>
+    fieldErrors[field] && (
+      <span id={`${field}-error`} role="alert" className="text-sm">
+        {fieldErrors[field].join(' ')}
+      </span>
+    );
+
+  const describe = (field: keyof FieldErrors) => ({
+    'aria-invalid': Boolean(fieldErrors[field]),
+    'aria-describedby': fieldErrors[field] ? `${field}-error` : undefined,
+  });
+
+  return (
+    <form method="POST" onSubmit={handleSubmit}>
+      <div hidden>
+        <label>
+          Leave this empty
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
+      <p>
+        <label>
+          Name
+          <input
+            type="text"
+            name="name"
+            autoComplete="name"
+            maxLength={100}
+            required
+            className={inputClass}
+            {...describe('name')}
+          />
+        </label>
+        {errorFor('name')}
+      </p>
+      <p>
+        <label>
+          Email
+          <input
+            type="email"
+            name="email"
+            autoComplete="email"
+            maxLength={254}
+            required
+            className={inputClass}
+            {...describe('email')}
+          />
+        </label>
+        {errorFor('email')}
+      </p>
+      <p>
+        <label>
+          Message
+          <textarea
+            name="message"
+            rows={6}
+            maxLength={5000}
+            required
+            className={inputClass}
+            {...describe('message')}
+          />
+        </label>
+        {errorFor('message')}
+      </p>
+      {formError && <p role="alert">{formError}</p>}
+      <p>
+        <button
+          type="submit"
+          disabled={status === 'sending'}
+          className="rounded border border-skin-line px-4 py-2 hover:text-skin-accent disabled:opacity-50"
+        >
+          {status === 'sending' ? 'Sending…' : 'Send'}
+        </button>
+      </p>
+    </form>
+  );
 }

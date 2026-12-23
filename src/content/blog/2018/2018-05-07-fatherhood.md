@@ -57,4 +57,4 @@ He was plopped onto my wife's chest, the most beautiful sight I have ever seen. 
 
 My wife held our son on her chest, content beyond words, and she looked at me, with tears in her eyes, and asked with a serene smile, "Does he look like a Miles?"
 
-![](/images/posts/2018/fatherhood.jpg)
+![](../../../assets/images/posts/2018/fatherhood.jpg)

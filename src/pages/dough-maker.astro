@@ -1,10 +1,12 @@
 ---
+import { Image } from 'astro:assets';
+import iconImage from '@assets/images/dough-maker-icon.png';
+
 const SITE_URL = 'https://hswolff.com/dough-maker';
 const APP_STORE_URL = 'https://apps.apple.com/app/6759870417';
 const WEB_APP_URL = 'https://hswolff.com/dough-maker/app';
 const SUPPORT_EMAIL = 'dough-maker-support@hswolff.com';
 const DEVELOPER_NAME = 'Harry Wolff';
-const ICON_URL = '/images/dough-maker-icon.png';
 
 const pageTitle =
   'Dough Maker | Dough Calculator App, Baker’s Percentage Tool, and Privacy Policy';
@@ -80,12 +82,13 @@ const lastUpdated = 'March 9, 2026';
               Calculate dough faster, save recipes, and bake with more
               consistency.
             </h1>
-            <img
+            <Image
               class="brand-mark"
-              src={ICON_URL}
+              src={iconImage}
               alt="Dough Maker app icon"
-              width="192"
-              height="192"
+              width="288"
+              height="288"
+              priority
             />
           </div>
           <p class="lede">

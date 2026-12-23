@@ -18,7 +18,7 @@ So in a very particular order what follows are my favorite and most appreciated 
 
 <p><strong>Note:</strong>  It is of tremendous help to know of one keyboard shortcut for ST2 that lets you easily access the majority of the following plug-ins:  <code>Cmd+Shift+P</code>.  Hit that keyboard shortcut and you'll see the Command Palette at the top of your ST2, in which you can take advantage of ST2's fuzzy search to find the particular feature you want to use.</p>
 
-<p><a href="/images/posts/2012/07/st2_command_palette.png" rel="attachment wp-att-2433 lightbox[st2]"><img src="/images/posts/2012/07/st2_command_palette-300x193.png" alt="" title="st2_command_palette" width="300" height="193" class="aligncenter size-medium wp-image-2433" /></a></p>
+![st2_command_palette](../../../assets/images/posts/2012/07/st2_command_palette.png)
 
 <h2><a href="http://wbond.net/sublime_packages/package_control">Package Control</a></h2>
 
@@ -55,7 +55,7 @@ So in a very particular order what follows are my favorite and most appreciated 
 <li>Profit. </li>
 </ol>
 
-<p><a href="/images/posts/2012/07/sublimelinter.png" rel="attachment wp-att-2439 lightbox[st2]"><img src="/images/posts/2012/07/sublimelinter-300x140.png" alt="" title="sublimelinter" width="300" height="140" class="aligncenter size-medium wp-image-2439" /></a></p>
+![sublimelinter](../../../assets/images/posts/2012/07/sublimelinter.png)
 
 <h2><a href="https://github.com/titoBouzout/SideBarEnhancements">SideBarEnhancements</a></h2>
 
@@ -73,7 +73,7 @@ So in a very particular order what follows are my favorite and most appreciated 
 <li>Behold the multitude of options now at your fingertips. </li>
 </ol>
 
-<p><a href="/images/posts/2012/07/sidebarenhancements.png" rel="attachment wp-att-2438 lightbox[st2]"><img src="/images/posts/2012/07/sidebarenhancements-218x300.png" alt="" title="sidebarenhancements" width="218" height="300" class="aligncenter size-medium wp-image-2438" /></a></p>
+![sidebarenhancements](../../../assets/images/posts/2012/07/sidebarenhancements.png)
 
 <h2><a href="https://github.com/ehamiter/ST2-GitHubinator">GitHubinator</a></h2>
 
@@ -111,7 +111,7 @@ So in a very particular order what follows are my favorite and most appreciated 
 <li>A new ST2 tab will open with the git blame output. </li>
 </ol>
 
-<p><a href="/images/posts/2012/07/git-blame.png" rel="attachment wp-att-2437 lightbox[st2]"><img src="/images/posts/2012/07/git-blame-300x167.png" alt="" title="git-blame" width="300" height="167" class="aligncenter size-medium wp-image-2437" /></a></p>
+![git-blame](../../../assets/images/posts/2012/07/git-blame.png)
 
 <h2><a href="https://github.com/sublimator/ZenCoding">ZenCoding</a></h2>
 
