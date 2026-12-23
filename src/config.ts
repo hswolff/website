@@ -10,6 +10,14 @@ export const SITE: Site = {
   ogImage: 'images/profile-large.jpg',
   lightAndDarkMode: true,
   postPerPage: 10,
+  timeZone: 'America/New_York',
+};
+
+/** Posts from this account are shown as notes. */
+export const BLUESKY = {
+  handle: 'hswolff.com',
+  /** Older posts stay on Bluesky only. */
+  since: '2025-01-01',
 };
 
 export const LOCALE = ['en-EN']; // set to [] to use the environment default

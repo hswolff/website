@@ -8,7 +8,7 @@ import Footer from '@components/Footer.astro';
 import Card from '@components/Card';
 import Note from '@components/Note.astro';
 import SpeechBubble from '@components/SpeechBubble.astro';
-import { getSortedNotes } from '@data/notes';
+import getNotes from '@utils/getNotes';
 import getSortedPosts from '@utils/getSortedPosts';
 import slugify from '@utils/slugify';
 
@@ -17,7 +17,10 @@ const posts = await getCollection('blog');
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 
-const [latestNote, ...olderNotes] = getSortedNotes();
+const notes = await getNotes();
+// The speech bubble needs something to say, so skip notes that are only a link
+const latestNote = notes.find(note => note.text);
+const olderNotes = notes.filter(note => note !== latestNote);
 ---
 
 <Layout>
@@ -35,11 +38,12 @@ const [latestNote, ...olderNotes] = getSortedNotes();
         />
         <h1>Howdy! My name is Harry Wolff.</h1>
         <p>
-          I&apos;m a software engineering manager at{' '}
-          <a href="http://mongodb.com/">MongoDB</a>. I make{' '}
+          I&apos;m a Director of Engineering at{' '}
+          <a href="https://www.mongodb.com/">MongoDB</a>. I used to make{' '}
           <a href="https://www.youtube.com/user/hswolff">YouTube</a> videos about
-          JavaScript, React, and everything related to the web. I&apos;ve been
-          told they&apos;re entertaining.
+          JavaScript and React. These days I share what I&apos;m reading and
+          thinking about, and I made <a href="/dough-maker/">Dough Maker</a>, an
+          app for bakers.
         </p>
       </div>
       {latestNote && <SpeechBubble note={latestNote} />}

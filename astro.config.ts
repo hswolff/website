@@ -60,6 +60,17 @@ export default defineConfig({
         access: 'secret',
         optional: true,
       }),
+      // Both are needed for the daily rebuild in src/pages/api/refresh.ts
+      CRON_SECRET: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      DEPLOY_HOOK_URL: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
     },
   },
   markdown: {

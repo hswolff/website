@@ -7,6 +7,7 @@ export type Site = {
   ogImage: string;
   lightAndDarkMode: boolean;
   postPerPage: number;
+  timeZone: string;
 };
 
 export type SocialObjects = {

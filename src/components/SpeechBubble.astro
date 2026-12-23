@@ -1,6 +1,7 @@
 ---
+import NoteText from './NoteText.astro';
 import NoteLink from './NoteLink.astro';
-import type { Note } from '@data/notes';
+import type { Note } from '@utils/getNotes';
 import { formatDate } from '@utils/formatDate';
 
 export interface Props {
@@ -15,11 +16,11 @@ const size =
 ---
 
 <div class="bubble">
-  <p class:list={['said', size]}>{note.text}</p>
+  <div class:list={['said', size]}><NoteText note={note} /></div>
   {note.link && <div class="mt-6"><NoteLink link={note.link} /></div>}
   <p class="when mt-6 text-base">
     <a href={`/notes/#${note.id}`}>
-      <time datetime={note.date}>{formatDate(note.date)}</time>
+      <time datetime={note.date.toISOString()}>{formatDate(note.date, note.timeZone)}</time>
     </a>
     {
       note.blueskyUrl && (
@@ -45,8 +46,7 @@ const size =
     clip-path: polygon(10% 0, 100% 100%, 0 100%);
   }
   .said {
-    @apply whitespace-pre-line font-bold tracking-tight;
-    overflow-wrap: break-word;
+    @apply font-bold tracking-tight;
     text-wrap: pretty;
   }
   .loud {

@@ -1,11 +1,10 @@
 import { LOCALE } from '@config';
 
-export const formatDate = (
-  datetime: string | Date,
-  month: 'long' | 'short' = 'long'
-) =>
+// Article dates have no time, so they are midnight UTC and must be shown in UTC
+export const formatDate = (datetime: string | Date, timeZone = 'UTC') =>
   new Date(datetime).toLocaleDateString(LOCALE, {
     year: 'numeric',
-    month,
+    month: 'long',
     day: 'numeric',
+    timeZone,
   });

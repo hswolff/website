@@ -4,8 +4,10 @@ import Main from '@layouts/Main.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import Note from '@components/Note.astro';
-import { getSortedNotes } from '@data/notes';
+import getNotes from '@utils/getNotes';
 import { SITE } from '@config';
+
+const notes = await getNotes();
 
 const description = 'Quick thoughts and links worth your time.';
 ---
@@ -14,7 +16,7 @@ const description = 'Quick thoughts and links worth your time.';
   <Header activeNav="notes" />
   <Main pageTitle="Notes" pageDesc={description}>
     <ul class="entry-list rail-list !space-y-12">
-      {getSortedNotes().map(note => <Note note={note} />)}
+      {notes.map(note => <Note note={note} />)}
     </ul>
   </Main>
   <Footer />

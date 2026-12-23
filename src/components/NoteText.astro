@@ -1,0 +1,38 @@
+---
+import type { Note } from '@utils/getNotes';
+
+export interface Props {
+  note: Note;
+}
+
+const { note } = Astro.props;
+---
+
+{
+  note.html ? (
+    <div class="note-text" set:html={note.html} />
+  ) : (
+    note.text && <p class="note-text whitespace-pre-line">{note.text}</p>
+  )
+}
+
+<style>
+  .note-text {
+    overflow-wrap: break-word;
+  }
+  .note-text :global(* + *:is(p, ul, ol, blockquote)) {
+    margin-top: 0.75em;
+  }
+  .note-text :global(a) {
+    @apply underline decoration-2 underline-offset-4 hover:no-underline;
+  }
+  .note-text :global(ul) {
+    @apply list-disc pl-6;
+  }
+  .note-text :global(ol) {
+    @apply list-decimal pl-6;
+  }
+  .note-text :global(blockquote) {
+    @apply border-l-4 border-skin-line pl-4;
+  }
+</style>
