@@ -1,0 +1,23 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Main from '@layouts/Main.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import Note from '@components/Note.astro';
+import getNotes from '@utils/getNotes';
+import { SITE } from '@config';
+
+const notes = await getNotes();
+
+const description = 'Quick thoughts and links worth your time.';
+---
+
+<Layout title={`Notes | ${SITE.title}`} description={description}>
+  <Header activeNav="notes" />
+  <Main pageTitle="Notes" pageDesc={description}>
+    <ul class="entry-list rail-list !space-y-12">
+      {notes.map(note => <Note note={note} />)}
+    </ul>
+  </Main>
+  <Footer />
+</Layout>

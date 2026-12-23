@@ -15,6 +15,10 @@ This document is for future AI agents working on `hswolff.com`. Treat it as the 
   - Featured posts section exists if any blog post has `featured: true`.
   - Recent posts section shows the four newest posts.
   - Link to all blog posts.
+- Notes: `/notes/`
+  - Short posts, merged from Bluesky (fetched at build time by `src/loaders/bluesky.mjs`) and Markdown files in `src/content/notes`.
+  - The homepage leads with the latest note in a speech bubble.
+  - `/api/refresh`, called daily by Vercel Cron, triggers a rebuild to pick up new posts.
 - Blog index: `/blog/`
   - Paginated list of blog posts.
   - Uses `SITE.postPerPage`, currently 10 posts per page.

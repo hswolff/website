@@ -7,6 +7,7 @@ export type Site = {
   ogImage: string;
   lightAndDarkMode: boolean;
   postPerPage: number;
+  timeZone: string;
 };
 
 export type SocialObjects = {
@@ -22,6 +23,7 @@ export type SocialIcons = {
 
 export type SocialMedia =
   | 'Github'
+  | 'Bluesky'
   | 'Facebook'
   | 'Instagram'
   | 'LinkedIn'

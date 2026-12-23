@@ -11,6 +11,7 @@
     "test:unit": "node --test tests/unit/*.test.mjs",
     "test:e2e": "npm run build && node --test tests/e2e/*.test.mjs",
     "test:e2e:static": "node --test tests/e2e/*.test.mjs",
+    "new-note": "node scripts/new-note.mjs",
     "validate": "pnpm test:unit && pnpm test:e2e:static && pnpm format:check && pnpm lint && pnpm tsc",
     "format:check": "prettier --check .",
     "format": "prettier --write .",

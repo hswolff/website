@@ -5,20 +5,28 @@
 @layer base {
   :root,
   html[data-theme='light'] {
-    --color-fill: 251, 254, 251;
-    --color-text-base: 40, 39, 40;
-    --color-accent: 0, 108, 172;
-    --color-card: 230, 230, 230;
-    --color-card-muted: 205, 205, 205;
-    --color-border: 236, 233, 233;
+    color-scheme: light;
+    --color-fill: 255, 255, 255;
+    --color-text-base: 30, 32, 80;
+    --color-text-muted: 88, 91, 138;
+    --color-accent: 54, 56, 201;
+    --color-card: 238, 239, 250;
+    --color-card-muted: 200, 202, 230;
+    --color-border: 216, 218, 238;
+    --color-bubble: 255, 208, 51;
+    --color-on-bubble: 30, 32, 80;
   }
   html[data-theme='dark'] {
-    --color-fill: 33, 39, 55;
-    --color-text-base: 234, 237, 243;
-    --color-accent: 255, 107, 1;
-    --color-card: 52, 63, 96;
-    --color-card-muted: 138, 51, 2;
-    --color-border: 171, 75, 8;
+    color-scheme: dark;
+    --color-fill: 23, 24, 64;
+    --color-text-base: 236, 237, 251;
+    --color-text-muted: 172, 175, 219;
+    --color-accent: 255, 208, 51;
+    --color-card: 38, 40, 92;
+    --color-card-muted: 74, 77, 140;
+    --color-border: 58, 60, 120;
+    --color-bubble: 255, 208, 51;
+    --color-on-bubble: 30, 32, 80;
   }
   #sun-svg,
   html[data-theme='dark'] #moon-svg {
@@ -29,16 +37,17 @@
     display: block;
   }
   body {
-    @apply flex min-h-screen flex-col bg-skin-fill font-sans text-skin-base
-    selection:bg-skin-accent selection:bg-opacity-70 selection:text-skin-inverted;
+    @apply flex min-h-screen flex-col bg-skin-fill font-sans text-lg text-skin-base
+    selection:bg-skin-bubble selection:text-skin-on-bubble;
   }
-  section,
-  footer {
-    @apply mx-auto max-w-3xl px-4;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
   a {
     @apply outline-2 outline-offset-1 outline-skin-fill
-    focus-visible:no-underline focus-visible:outline-dashed;
+    focus-visible:no-underline focus-visible:outline;
   }
   svg {
     @apply inline-block h-6 w-6 fill-skin-base group-hover:fill-skin-accent;
@@ -50,8 +59,8 @@
   }
   .prose {
     @apply prose-headings:!mb-3 prose-headings:!text-skin-base
-    prose-h3:italic prose-p:!text-skin-base
-    prose-a:!text-skin-base prose-a:!decoration-dashed prose-a:underline-offset-8
+    prose-headings:font-bold prose-headings:tracking-tight prose-p:!text-skin-base
+    prose-a:!text-skin-base prose-a:!decoration-skin-line prose-a:decoration-2 prose-a:underline-offset-4
     hover:prose-a:text-skin-accent prose-blockquote:!border-l-skin-accent
     prose-blockquote:border-opacity-50 prose-blockquote:opacity-80
     prose-figcaption:!text-skin-base prose-figcaption:opacity-70
@@ -66,11 +75,22 @@
     prose-table:text-skin-base prose-th:border
     prose-th:border-skin-line prose-td:border
     prose-td:border-skin-line prose-img:mx-auto
-    prose-img:!mt-2 prose-img:border-2
-    prose-img:border-skin-line prose-hr:!border-skin-line;
+    prose-img:!mt-2 prose-img:rounded-lg
+    prose-hr:!border-skin-line;
   }
   .prose a {
     @apply hover:!text-skin-accent;
+  }
+  .prose :is(h1, h2, h3) a {
+    font-weight: inherit;
+  }
+  /* Old posts embed videos at a fixed 560x315 */
+  .prose iframe {
+    @apply aspect-video h-auto w-full rounded-lg;
+  }
+  /* The page title is the real h1; older pages use # for their sections */
+  .prose h1 {
+    @apply mt-12 text-3xl;
   }
   .prose thead th:first-child,
   tbody td:first-child,
@@ -115,9 +135,8 @@
     @apply bg-skin-card-muted;
   }
 
-  code {
-    white-space: pre;
-    overflow: scroll;
+  :not(pre) > code {
+    overflow-wrap: anywhere;
   }
 }
 
@@ -126,6 +145,58 @@
     @apply hidden;
   }
   .focus-outline {
-    @apply outline-2 outline-offset-1 outline-skin-fill focus-visible:no-underline focus-visible:outline-dashed;
+    @apply outline-2 outline-offset-1 outline-skin-fill focus-visible:no-underline focus-visible:outline;
+  }
+
+  /* Page width shared by the header, main content and footer */
+  .shell {
+    @apply mx-auto w-full max-w-5xl px-5;
+  }
+
+  /*
+   * The spine: a narrow rail that says when (or what section), next to a wide
+   * column that says what. Every list and reading page hangs off it.
+   */
+  .spine {
+    @apply grid grid-cols-[minmax(0,1fr)] gap-x-10 md:grid-cols-[11rem_minmax(0,1fr)];
+  }
+  .spine-main {
+    @apply min-w-0 md:col-start-2;
+  }
+
+  .page-title {
+    @apply text-4xl font-bold leading-tight tracking-tight sm:text-5xl sm:leading-tight;
+  }
+  .meta {
+    @apply text-base text-skin-muted;
+  }
+  .meta a,
+  .text-link {
+    @apply underline decoration-skin-line decoration-2 underline-offset-4 hover:text-skin-accent hover:decoration-current;
+  }
+
+  .entry-list {
+    @apply space-y-7;
+  }
+  .entry-title {
+    @apply text-xl font-semibold leading-snug underline-offset-4 group-hover:text-skin-accent group-hover:underline;
+  }
+  /* On archive pages the date moves out into the rail */
+  .rail-list .entry {
+    @apply md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:items-baseline md:gap-x-10;
+  }
+  .rail-list .entry-meta {
+    @apply md:order-first;
+  }
+  .rail .entry-category,
+  .rail-list .entry-category {
+    @apply md:block;
+  }
+
+  .field {
+    @apply block w-full rounded-lg border-2 border-skin-line bg-skin-fill px-4 py-3 text-lg placeholder:text-skin-muted focus:border-skin-accent focus:outline-none;
+  }
+  .button {
+    @apply inline-block rounded-full bg-skin-inverted px-6 py-2.5 font-semibold text-skin-inverted hover:bg-skin-accent disabled:opacity-50;
   }
 }

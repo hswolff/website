@@ -21,7 +21,11 @@ const searchList = posts.map(({ data }) => ({
 <Layout title={`Search | ${SITE.title}`}>
   <Header activeNav="search" />
   <Main pageTitle="Search" pageDesc="Search any article ...">
-    <SearchBar client:load searchList={searchList} />
+    <div class="spine">
+      <div class="spine-main">
+        <SearchBar client:load searchList={searchList} />
+      </div>
+    </div>
   </Main>
   <Footer />
 </Layout>

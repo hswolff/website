@@ -41,10 +41,10 @@ const sortTagsPost = getSortedPosts(tagPosts);
 <Layout title={`Tag:${tag} | ${SITE.title}`}>
   <Header activeNav="tags" />
   <Main
-    pageTitle={`Tag:${tag}`}
+    pageTitle={tag}
     pageDesc={`All the articles with the tag "${tag}".`}
   >
-    <ul>
+    <ul class="entry-list rail-list">
       {
         sortTagsPost.map(({ data }) => (
           <Card href={`/blog/${slugify(data)}/`} frontmatter={data} />

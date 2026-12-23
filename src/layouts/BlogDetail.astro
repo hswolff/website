@@ -30,56 +30,38 @@ const postUrl = new URL(`/blog/${slug}/`, Astro.site).href;
   canonicalURL={canonicalURL}
 >
   <meta property="og:type" content="article" slot="head" />
-  <Header />
-  <div class="mx-auto flex w-full max-w-3xl justify-start px-2">
-    <button
-      class="focus-outline mb-2 mt-8 flex hover:opacity-75"
-      onclick="
-      history.back()
-"
+  <Header activeNav="blog" />
+  <main id="main-content" class="shell spine pb-12 pt-6 sm:pt-10">
+    <h1
+      transition:name={slugifyStr(title)}
+      class="page-title spine-main mb-6 md:mb-10"
     >
-      <svg xmlns="http://www.w3.org/2000/svg"
-        ><path
-          d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"
-        ></path>
-      </svg><span>Go back</span>
-    </button>
-  </div>
-  <main id="main-content">
-    <h1 transition:name={slugifyStr(title)} class="post-title">{title}</h1>
-    <Datetime
-      datetime={date}
-      size="lg"
-      className="my-2"
-      minutesRead={remarkPluginFrontmatter.minutesRead}
-      category={category}
-    />
-    <article id="article" role="article" class="prose mx-auto mt-8 max-w-3xl">
+      {title}
+    </h1>
+    <aside class="rail mb-8 md:col-start-1">
+      <Datetime
+        datetime={date}
+        minutesRead={remarkPluginFrontmatter.minutesRead}
+        category={category}
+      />
+      {
+        tags && (
+          <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1 md:flex-col">
+            {tags.map(tag => (
+              <Tag name={slugifyStr(tag)} />
+            ))}
+          </ul>
+        )
+      }
+    </aside>
+    <article id="article" role="article" class="prose prose-lg max-w-[68ch]">
       <Content />
     </article>
-
-    {
-      tags && (
-        <ul class="tags-container">
-          {tags.map(tag => (
-            <Tag name={slugifyStr(tag)} />
-          ))}
-        </ul>
-      )
-    }
   </main>
-  <Disqus client:visible url={postUrl} identifier={slug} title={title} />
+  <div class="shell spine">
+    <div class="spine-main max-w-[68ch]">
+      <Disqus client:visible url={postUrl} identifier={slug} title={title} />
+    </div>
+  </div>
   <Footer />
 </Layout>
-
-<style>
-  main {
-    @apply mx-auto w-full max-w-3xl px-4 pb-12;
-  }
-  .post-title {
-    @apply text-2xl font-semibold text-skin-accent;
-  }
-  .tags-container {
-    @apply my-8;
-  }
-</style>

@@ -20,12 +20,21 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Open Sans',
-      cssVariable: '--font-open-sans',
-      weights: ['300 800'],
+      name: 'Atkinson Hyperlegible Next',
+      cssVariable: '--font-atkinson',
+      weights: ['200 800'],
       styles: ['normal', 'italic'],
       subsets: ['latin', 'latin-ext'],
       fallbacks: ['sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-jetbrains-mono',
+      weights: ['100 800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['monospace'],
     },
   ],
   image: {
@@ -47,6 +56,17 @@ export default defineConfig({
         optional: true,
       }),
       CONTACT_FROM_EMAIL: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      // Both are needed for the daily rebuild in src/pages/api/refresh.ts
+      CRON_SECRET: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      DEPLOY_HOOK_URL: envField.string({
         context: 'server',
         access: 'secret',
         optional: true,

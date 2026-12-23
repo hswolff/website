@@ -49,7 +49,7 @@ export default function Disqus({ url, identifier, title }: Props) {
   }, [url, identifier, title]);
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 pb-12">
+    <div className="pb-12">
       <div id="disqus_thread" style={{ minHeight: 1 }} />
     </div>
   );

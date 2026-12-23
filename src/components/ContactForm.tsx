@@ -4,8 +4,7 @@ import { useState, type FormEvent } from 'react';
 type Status = 'idle' | 'sending' | 'sent';
 type FieldErrors = Partial<Record<'name' | 'email' | 'message', string[]>>;
 
-const inputClass =
-  'mt-1 block w-full rounded border border-skin-line bg-skin-fill p-2 focus:border-skin-accent focus:outline-none';
+const inputClass = 'field mt-1';
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
@@ -108,7 +107,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="rounded border border-skin-line px-4 py-2 hover:text-skin-accent disabled:opacity-50"
+          className="button"
         >
           {status === 'sending' ? 'Sending…' : 'Send'}
         </button>

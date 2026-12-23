@@ -10,25 +10,19 @@ export interface Props {
 
 export default function Card({ href, frontmatter, secHeading = true }: Props) {
   const { title, date, category } = frontmatter;
-
-  const headerProps = {
-    style: { viewTransitionName: slugifyStr(title) },
-    className: 'text-lg font-medium decoration-dashed hover:underline',
-  };
+  const Heading = secHeading ? 'h2' : 'h3';
 
   return (
-    <li className="my-6">
-      <a
-        href={href}
-        className="inline-block text-lg font-medium text-skin-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0"
-      >
-        {secHeading ? (
-          <h2 {...headerProps}>{title}</h2>
-        ) : (
-          <h3 {...headerProps}>{title}</h3>
-        )}
+    <li className="entry">
+      <a href={href} className="group inline-block">
+        <Heading
+          className="entry-title"
+          style={{ viewTransitionName: slugifyStr(title) }}
+        >
+          {title}
+        </Heading>
       </a>
-      <Datetime datetime={date} category={category} />
+      <Datetime datetime={date} category={category} className="entry-meta" />
     </li>
   );
 }

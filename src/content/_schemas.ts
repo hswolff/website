@@ -27,3 +27,21 @@ export const blogSchema = z
   .strict();
 
 export type BlogFrontmatter = z.infer<typeof blogSchema>;
+
+const noteLinkSchema = z.object({ title: z.string(), url: z.url() });
+
+export const noteSchema = z
+  .object({
+    date: z.coerce.date(),
+    /** Link card shown under the text */
+    link: noteLinkSchema.optional(),
+    draft: z.boolean().optional(),
+  })
+  .strict();
+
+export const blueskyNoteSchema = z.object({
+  date: z.coerce.date(),
+  text: z.string(),
+  link: noteLinkSchema.optional(),
+  blueskyUrl: z.url(),
+});

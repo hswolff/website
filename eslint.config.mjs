@@ -24,7 +24,12 @@ export default [
       ecmaVersion: 'latest',
       sourceType: 'module',
       globals: {
+        AbortSignal: 'readonly',
+        Buffer: 'readonly',
+        Response: 'readonly',
         URL: 'readonly',
+        URLSearchParams: 'readonly',
+        fetch: 'readonly',
         window: 'readonly',
         document: 'readonly',
         navigator: 'readonly',

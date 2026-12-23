@@ -2,21 +2,15 @@
 import { SOCIALS } from '@config';
 import LinkButton from './LinkButton.astro';
 import socialIcons from '@assets/socialIcons';
-
-export interface Props {
-  centered?: boolean;
-}
-
-const { centered = false } = Astro.props;
 ---
 
-<div class={`social-icons ${centered ? 'flex' : ''}`}>
+<div class="social-icons">
   {
     SOCIALS.filter(social => social.active).map(social => (
       <LinkButton
         href={social.href}
-        className="link-button"
         title={social.linkTitle}
+        ariaLabel={social.linkTitle}
       >
         <Fragment set:html={socialIcons[social.name]} />
       </LinkButton>
@@ -25,7 +19,7 @@ const { centered = false } = Astro.props;
   <a
     target="_blank"
     href="/rss.xml"
-    class="rss-link"
+    class="group"
     aria-label="rss feed"
     title="RSS Feed"
   >
@@ -41,9 +35,9 @@ const { centered = false } = Astro.props;
 
 <style>
   .social-icons {
-    @apply flex-wrap justify-center gap-1;
+    @apply -mx-2 flex flex-wrap justify-center;
   }
-  .link-button {
-    @apply p-2 hover:rotate-6 sm:p-1;
+  .social-icons :global(a) {
+    @apply p-2;
   }
 </style>
