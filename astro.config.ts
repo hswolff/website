@@ -4,7 +4,6 @@ import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import remarkToc from 'remark-toc';
 import remarkCollapse from 'remark-collapse';
-import tailwind from '@astrojs/tailwind';
 import react from '@astrojs/react';
 import vercel from '@astrojs/vercel';
 import { remarkReadingTime } from './plugins/remark-reading-time';
@@ -13,14 +12,7 @@ import { remarkExcerpt } from './plugins/remark-excerpt';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://hswolff.com',
-  integrations: [
-    mdx(),
-    sitemap(),
-    tailwind({
-      applyBaseStyles: false,
-    }),
-    react(),
-  ],
+  integrations: [mdx(), sitemap(), react()],
   markdown: {
     processor: unified({
       remarkPlugins: [
@@ -46,6 +38,8 @@ export default defineConfig({
       exclude: ['@resvg/resvg-js'],
     },
   },
+  // Astro 7 defaults to 'jsx', which strips spaces between inline elements
+  compressHTML: true,
   scopedStyleStrategy: 'where',
   output: 'static',
   adapter: vercel({

@@ -1,8 +1,8 @@
-const js = require('@eslint/js');
-const astro = require('eslint-plugin-astro');
-const tsParser = require('@typescript-eslint/parser');
+import js from '@eslint/js';
+import astro from 'eslint-plugin-astro';
+import tsParser from '@typescript-eslint/parser';
 
-module.exports = [
+export default [
   {
     ignores: [
       '.astro/**',

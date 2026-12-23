@@ -6,7 +6,7 @@ This document explains what technologies are used in this codebase and how they 
 
 ## Runtime and Framework
 
-- Astro 5 is the main framework.
+- Astro 7 is the main framework.
   - Config: `astro.config.ts`
   - Output mode: `static`
   - Site URL: `https://hswolff.com`
@@ -41,9 +41,6 @@ Configured in `astro.config.ts`:
   - Enables MDX support.
 - `@astrojs/sitemap`
   - Generates sitemap output using `site`.
-- `@astrojs/tailwind`
-  - Integrates Tailwind.
-  - `applyBaseStyles` is disabled, so base styling is owned by this repo.
 - `@astrojs/react`
   - Enables React islands and React components.
 - `@astrojs/vercel`
@@ -160,7 +157,7 @@ Important routes:
 
 ## Styling
 
-- Tailwind CSS 3 is used.
+- Tailwind CSS 3 is used, run through PostCSS with Autoprefixer (`postcss.config.cjs`).
   - Config: `tailwind.config.cjs`
   - Content scanning covers Astro, HTML, JS, JSX, MD, MDX, Svelte, TS, TSX, and Vue under `src`.
 - Tailwind Typography is installed and used for prose content.
@@ -236,7 +233,7 @@ Important routes:
 
 ## Quality Tooling
 
-- ESLint flat config in `eslint.config.js`.
+- ESLint flat config in `eslint.config.mjs`.
   - Uses `@eslint/js`.
   - Uses `eslint-plugin-astro` recommended flat config.
   - Uses `@typescript-eslint/parser` for JS/TS/React files.
