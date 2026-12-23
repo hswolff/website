@@ -55,19 +55,19 @@ I use this to jump into the terminal to do some CLI work. I used to use this com
 
 ### Open Explorer: Command ⌘ + Shift ⇧ + E
 
-![](/images/posts/2019/vscode-pro-tricks/explorer.png)
+![](../../../assets/images/posts/2019/vscode-pro-tricks/explorer.png)
 
 The Explorer is that big tree that lists all the files in your current project. It's the one that you probably use all the time to jump between different files. If you ever need to go straight to there then this is the shortcut for you.
 
 ### Open Search: Command ⌘ + Shift ⇧ + F
 
-![](/images/posts/2019/vscode-pro-tricks/search.png)
+![](../../../assets/images/posts/2019/vscode-pro-tricks/search.png)
 
 Likewise, if you want to do a global search over all the files in your project you can jump directly to the global find pane.
 
 ## Project Manager
 
-![](/images/posts/2019/vscode-pro-tricks/project-manager.png)
+![](../../../assets/images/posts/2019/vscode-pro-tricks/project-manager.png)
 
 [Project Manager is actually an extension.](https://github.com/alefragnani/vscode-project-manager) However it's one that I rely on all the time.
 
@@ -145,7 +145,7 @@ There's an actual shortcut to delete a line but this one is so much easier to us
 
 ## Built in VCS editor
 
-![](/images/posts/2019/vscode-pro-tricks/built-in-vcs.png)
+![](../../../assets/images/posts/2019/vscode-pro-tricks/built-in-vcs.png)
 
 VSCode has an [excellent built-in version control system editor.](https://code.visualstudio.com/docs/editor/versioncontrol)
 
@@ -157,7 +157,7 @@ One of my favorite things to do is staging a few lines from a changed file, rath
 
 ## Command Palette: Command ⌘ + Shift ⇧ + P
 
-![](/images/posts/2019/vscode-pro-tricks/command-palette.png)
+![](../../../assets/images/posts/2019/vscode-pro-tricks/command-palette.png)
 
 This trick is the end all be all shortcut. It lets you access every command possible within VSCode from a fast fuzzy-finder search. Type in anything you can think of and it'll show you the commands available.
 

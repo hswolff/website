@@ -57,7 +57,7 @@ module.exports = {
       transparent: 'transparent',
     },
     fontFamily: {
-      sans: ['Open Sans', 'sans-serif'],
+      sans: ['var(--font-open-sans)'],
     },
     // },
   },

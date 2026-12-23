@@ -6,7 +6,7 @@ import Footer from '@components/Footer.astro';
 import Tag from '@components/Tag.astro';
 import Datetime from '@components/Datetime';
 import type { CollectionEntry } from 'astro:content';
-import { slugifyStr } from '@utils/slugify';
+import slugify, { slugifyStr } from '@utils/slugify';
 import Disqus from '@components/Disqus';
 
 export interface Props {
@@ -19,14 +19,14 @@ const { title, ogImage, canonicalURL, date, tags, category } = post.data;
 
 const { Content, remarkPluginFrontmatter } = await render(post);
 
-const ogUrl = new URL(ogImage ? ogImage : `${title}.png`, Astro.url.origin)
-  .href;
+const slug = slugify(post.data);
+const postUrl = new URL(`/blog/${slug}/`, Astro.site).href;
 ---
 
 <Layout
   title={title}
   description={remarkPluginFrontmatter.excerpt}
-  ogImage={ogUrl}
+  ogImage={ogImage ?? `/og/${slug}.png`}
   canonicalURL={canonicalURL}
 >
   <meta property="og:type" content="article" slot="head" />
@@ -68,7 +68,7 @@ const ogUrl = new URL(ogImage ? ogImage : `${title}.png`, Astro.url.origin)
       )
     }
   </main>
-  <Disqus />
+  <Disqus client:visible url={postUrl} identifier={slug} title={title} />
   <Footer />
 </Layout>
 

@@ -7,18 +7,20 @@ import Footer from '@components/Footer.astro';
 import Card from '@components/Card';
 import LinkButton from '@components/LinkButton.astro';
 import slugify from '@utils/slugify';
+import type { Page } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 
 export interface Props {
-  pageNum: number;
-  totalPages: number;
-  posts: CollectionEntry<'blog'>[];
+  page: Page<CollectionEntry<'blog'>>;
 }
 
-const { pageNum, totalPages, posts } = Astro.props;
+const { page } = Astro.props;
 
-const prev = pageNum > 1 ? '' : 'disabled';
-const next = pageNum < totalPages ? '' : 'disabled';
+const prev = page.url.prev ? '' : 'disabled';
+const next = page.url.next ? '' : 'disabled';
+
+// Match the trailing slash used by the rest of the site's links
+const withSlash = (url = '') => url.replace(/\/?$/, '/');
 ---
 
 <Layout title={`Posts | ${SITE.title}`}>
@@ -26,7 +28,7 @@ const next = pageNum < totalPages ? '' : 'disabled';
   <Main pageTitle="Posts" pageDesc="All the articles I've posted.">
     <ul>
       {
-        posts.map(({ data }) => (
+        page.data.map(({ data }) => (
           <Card href={`/blog/${slugify(data)}/`} frontmatter={data} />
         ))
       }
@@ -34,11 +36,11 @@ const next = pageNum < totalPages ? '' : 'disabled';
   </Main>
 
   {
-    totalPages > 1 && (
+    page.lastPage > 1 && (
       <nav class="pagination-wrapper" aria-label="Pagination">
         <LinkButton
           disabled={prev === 'disabled'}
-          href={`/blog${pageNum - 1 !== 1 ? '/' + (pageNum - 1) : '/'}`}
+          href={withSlash(page.url.prev)}
           className={`mr-4 select-none ${prev}`}
           ariaLabel="Previous"
         >
@@ -49,7 +51,7 @@ const next = pageNum < totalPages ? '' : 'disabled';
         </LinkButton>
         <LinkButton
           disabled={next === 'disabled'}
-          href={`/blog/${pageNum + 1}/`}
+          href={withSlash(page.url.next)}
           className={`ml-4 select-none ${next}`}
           ariaLabel="Next"
         >
@@ -61,7 +63,7 @@ const next = pageNum < totalPages ? '' : 'disabled';
       </nav>
     )
   }
-  <Footer noMarginTop={totalPages > 1} />
+  <Footer noMarginTop={page.lastPage > 1} />
 </Layout>
 
 <style>

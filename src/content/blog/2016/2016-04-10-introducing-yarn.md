@@ -13,7 +13,7 @@ Hello everyone! I want to introduce you to my newest creation, [Yarn](http://yar
 
 Yarn is a static site generator that I wrote. It was built due to my frustrations with the current static site generators available. I figured, "Hey, it can't be that hard to write my own static site generator!" So I started working on Yarn. Seven months later and I'm now proud to introduce the first stable version of Yarn, 1.0.0.
 
-[![Yarn](/images/posts/2016/04/yarn-300.png)](http://yarnjs.github.io/)
+[![Yarn](../../../assets/images/posts/2016/04/yarn-300.png)](http://yarnjs.github.io/)
 
 If I had known it would take me over half a year to complete this project I probably wouldn't have even bothered, but that's the benefit of forgoing thorough forethought.
 

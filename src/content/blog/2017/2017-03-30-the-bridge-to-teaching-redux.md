@@ -15,7 +15,7 @@ Getting over this initial hurdle of understanding that things are done different
 
 The next great hurdle is actually making the journey from OO-Land to FP-Land.
 
-![](/images/posts/2017/bridge-to-teaching-redux.jpg)
+![](../../../assets/images/posts/2017/bridge-to-teaching-redux.jpg)
 
 When learning and discovering the vastness of OO-Land you’ll occasionally have to take bridges to different parts. Learning about Singletons or Factories or other OO programming styles require bridges of comprehension that you must walk over before you can use those styles of OO correctly. These bridges remain in OO-Land so there’s no great fear of anything going wrong. If the bridge starts to creak a little too loudly you can turn around and walk back to the area of OO-Land that you already know and find comfortable.
 

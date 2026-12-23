@@ -19,7 +19,7 @@ Bottom line, right now is an amazing time to be a front-end developer.
 
 ## Start
 
-![Start](/images/posts/2014/Jan/modern_frontend_start.jpg)
+![Start](../../../assets/images/posts/2014/Jan/modern_frontend_start.jpg)
 [Source](http://www.flickr.com/photos/takkaria/2520731995/)
 
 Today there is almost zero friction to getting set up with a new project. Everything that you need to get started is only a few key strokes away thanks to some powerful new tools.
@@ -32,7 +32,7 @@ Today there is almost zero friction to getting set up with a new project. Everyt
 
 ## Development
 
-![Development](/images/posts/2014/Jan/modern_frontend_develop.jpg)
+![Development](../../../assets/images/posts/2014/Jan/modern_frontend_develop.jpg)
 [Source](http://commons.wikimedia.org/wiki/File:EPA_GULF_BREEZE_LABORATORY,_CHEMISTRY_LAB._THE_CHEMIST_IS_TESTING_WATER_SAMPLES_FOR_PESTICIDES_-_NARA_-_546277.jpg)
 
 Actually coding and developing your project is where most time is spent. Nowadays this is one of the most enjoyable parts due to the many wonderful tools available. These tools make dev'ing so smooth that I'd dare say it makes it fun. Scratch that - it makes it oodles of fun.
@@ -45,7 +45,7 @@ CSS Preprocessors like [LESS](http://lesscss.org/), [Sass](http://sass-lang.com/
 
 ## Review
 
-![Review](/images/posts/2014/Jan/modern_frontend_review.jpg)
+![Review](../../../assets/images/posts/2014/Jan/modern_frontend_review.jpg)
 [Source](http://www.flickr.com/photos/awcole72/5826659567/)
 
 When you're ready to push some of your code into the wild it's always a good idea to review it with your team and run it through some code quality and style tools.
@@ -58,7 +58,7 @@ When you're ready to push some of your code into the wild it's always a good ide
 
 ## Deploy
 
-![Deploy](/images/posts/2014/Jan/modern_frontend_deploy.jpg)
+![Deploy](../../../assets/images/posts/2014/Jan/modern_frontend_deploy.jpg)
 [Source](http://www.flickr.com/photos/boston_public_library/6323966056/)
 
 Getting your code from your computer out into the world is the best part of development, as it's when you get to share all your work with the world at large.

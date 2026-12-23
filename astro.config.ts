@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
@@ -12,7 +12,47 @@ import { remarkExcerpt } from './plugins/remark-excerpt';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://hswolff.com',
-  integrations: [mdx(), sitemap(), react()],
+  integrations: [
+    mdx(),
+    sitemap({ filter: page => !page.endsWith('/blog/1/') }),
+    react(),
+  ],
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Open Sans',
+      cssVariable: '--font-open-sans',
+      weights: ['300 800'],
+      styles: ['normal', 'italic'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['sans-serif'],
+    },
+  ],
+  image: {
+    layout: 'constrained',
+    responsiveStyles: true,
+  },
+  env: {
+    // Optional so the site still builds without them; the contact form reports
+    // an error to the visitor until all three are set.
+    schema: {
+      RESEND_API_KEY: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      CONTACT_TO_EMAIL: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+      CONTACT_FROM_EMAIL: envField.string({
+        context: 'server',
+        access: 'secret',
+        optional: true,
+      }),
+    },
+  },
   markdown: {
     processor: unified({
       remarkPlugins: [

@@ -14,7 +14,7 @@ It is with great pride that I announce the release Reptar 2.0.0, a static site g
 
 `npm install -g reptar`
 
-[![Yarn](/images/posts/2016/10/reptar.png)](http://reptar.github.io/)
+[![Yarn](../../../assets/images/posts/2016/10/reptar.png)](http://reptar.github.io/)
 
 Now hold on a second, you might be asking yourself, What happened to Reptar 1.0.0? Well Reptar is actually the [static site generator formerly known as Yarn](/blog/introducing-yarn/). Yarn was renamed to Reptar because [another NPM module was recently released](https://yarnpkg.com/) that chose Yarn as its name. It has become wildly popular in a short amount of time, in large thanks to the people and organizations that helped create it. Rather than fight for market or mind share I chose to rename Yarn to the new and ever more rawsome Reptar.
 
