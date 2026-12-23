@@ -8,9 +8,11 @@ includeNewsletter: false
 
 Hello! This page is all about me. Written by me. Quite meta.
 
-I currently live in New York City with my wife and son. We've been in NYC for over 6 years now and have enjoyed every minute. Sure, it's the city that never sleeps, but that works for us.
+I live in New York City with my family, and have enjoyed every minute. Sure, it's the city that never sleeps, but that works for us.
 
-During the day I [work](http://www.linkedin.com/in/hswolff 'LinkedIn') at [MongoDB](http://mongodb.com/) where I'm a Lead Engineer, leading a team of engineers to make coffee into code. It's an overused expression, but some days it truly feels as simple as that.
+During the day I [work](http://www.linkedin.com/in/hswolff 'LinkedIn') at [MongoDB](http://mongodb.com/) where I'm a Director of Engineering, helping teams of engineers turn coffee into code. It's an overused expression, but some days it truly feels as simple as that.
+
+I used to code, used to YouTube, and used to podcast. You can still find all of that on my [projects](/projects/) page. These days I mostly post short [notes](/notes/), and bake.
 
 ![Harry Wolff Profile](../assets/images/profile.jpg)
 
