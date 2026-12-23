@@ -1,0 +1,21 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Main from '@layouts/Main.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import Note from '@components/Note.astro';
+import { getSortedNotes } from '@data/notes';
+import { SITE } from '@config';
+
+const description = 'Quick thoughts and links worth your time.';
+---
+
+<Layout title={`Notes | ${SITE.title}`} description={description}>
+  <Header activeNav="notes" />
+  <Main pageTitle="Notes" pageDesc={description}>
+    <ul class="entry-list rail-list !space-y-12">
+      {getSortedNotes().map(note => <Note note={note} />)}
+    </ul>
+  </Main>
+  <Footer />
+</Layout>

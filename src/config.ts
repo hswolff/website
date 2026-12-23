@@ -29,6 +29,12 @@ export const SOCIALS: SocialObjects = [
     active: true,
   },
   {
+    name: 'Bluesky',
+    href: 'https://bsky.app/profile/hswolff.com',
+    linkTitle: `${SITE.title} on Bluesky`,
+    active: true,
+  },
+  {
     name: 'Facebook',
     href: 'https://www.facebook.com/harrywolff',
     linkTitle: `${SITE.title} on Facebook`,

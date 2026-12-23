@@ -16,9 +16,9 @@ let tags = getUniqueTags(posts);
 <Layout title={`Tags | ${SITE.title}`}>
   <Header activeNav="tags" />
   <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
-    <ul>
-      {tags.map(tag => <Tag name={tag} size="lg" />)}
-    </ul>
+    <div class="spine"><ul class="spine-main flex flex-wrap gap-x-6 gap-y-3">
+      {tags.map(tag => <Tag name={tag} />)}
+    </ul></div>
   </Main>
   <Footer />
 </Layout>

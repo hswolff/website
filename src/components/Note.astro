@@ -1,0 +1,42 @@
+---
+import NoteLink from './NoteLink.astro';
+import type { Note } from '@data/notes';
+import { formatDate } from '@utils/formatDate';
+
+export interface Props {
+  note: Note;
+}
+
+const { note } = Astro.props;
+---
+
+<li id={note.id} class="entry scroll-mt-8">
+  <div class="min-w-0 max-w-[60ch]">
+    <p class="whitespace-pre-line text-xl leading-relaxed">{note.text}</p>
+    {note.link && <div class="my-3"><NoteLink link={note.link} /></div>}
+  </div>
+  <div class="entry-meta meta">
+    <a href={`/notes/#${note.id}`} class="when">
+      <time datetime={note.date}>{formatDate(note.date)}</time>
+    </a>
+    {
+      note.blueskyUrl && (
+        <span class="entry-category">
+          on <a href={note.blueskyUrl}>Bluesky</a>
+        </span>
+      )
+    }
+  </div>
+</li>
+
+<style>
+  .entry:target p {
+    @apply underline decoration-skin-bubble decoration-4 underline-offset-4;
+  }
+  .when {
+    @apply inline-block;
+  }
+  .when:not(:hover) {
+    @apply no-underline;
+  }
+</style>

@@ -17,32 +17,24 @@ export type Props = StringTitleProp | ArrayTitleProp;
 const { props } = Astro;
 ---
 
-<Breadcrumbs />
-<main id="main-content">
-  {
-    'titleTransition' in props ? (
-      <h1>
-        {props.pageTitle[0]}
-        <span transition:name={props.titleTransition}>
-          {props.pageTitle[1]}
-        </span>
-      </h1>
-    ) : (
-      <h1>{props.pageTitle}</h1>
-    )
-  }
-  <p>{props.pageDesc}</p>
+<main id="main-content" class="shell pb-16 pt-6 sm:pt-10">
+  <div class="spine mb-12">
+    <div class="spine-main">
+      <Breadcrumbs />
+      {
+        'titleTransition' in props ? (
+          <h1 class="page-title">
+            {props.pageTitle[0]}
+            <span transition:name={props.titleTransition}>
+              {props.pageTitle[1]}
+            </span>
+          </h1>
+        ) : (
+          <h1 class="page-title">{props.pageTitle}</h1>
+        )
+      }
+      {props.pageDesc && <p class="mt-2 text-skin-muted">{props.pageDesc}</p>}
+    </div>
+  </div>
   <slot />
 </main>
-
-<style>
-  #main-content {
-    @apply mx-auto w-full max-w-3xl px-4 pb-12;
-  }
-  #main-content h1 {
-    @apply text-2xl font-semibold sm:text-3xl;
-  }
-  #main-content p {
-    @apply mb-6 mt-2 italic;
-  }
-</style>

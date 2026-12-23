@@ -1,107 +1,102 @@
 ---
 import { Image } from 'astro:assets';
-import profileImage from '@assets/images/profile.jpg';
+import profileImage from '@assets/images/profile-large.jpg';
 import { getCollection } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
-import LinkButton from '@components/LinkButton.astro';
-import Hr from '@components/Hr.astro';
 import Card from '@components/Card';
+import Note from '@components/Note.astro';
+import SpeechBubble from '@components/SpeechBubble.astro';
+import { getSortedNotes } from '@data/notes';
 import getSortedPosts from '@utils/getSortedPosts';
 import slugify from '@utils/slugify';
-import { LOGO_IMAGE } from '@config';
 
 const posts = await getCollection('blog');
 
 const sortedPosts = getSortedPosts(posts);
 const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
+
+const [latestNote, ...olderNotes] = getSortedNotes();
 ---
 
 <Layout>
   <Header />
-  <main id="main-content">
+  <main id="main-content" class="shell">
     <section id="hero">
-      <h1>Howdy 👋</h1>
-
-      <div class="flex flex-col-reverse sm:flex-row">
-        <div>
-          <p>My name is Harry Wolff and welcome to my website!</p>
-          <p>
-            I&apos;m a software engineering manager currently working at{' '}
-            <a href="http://mongodb.com/">MongoDB</a>.
-          </p>
-          <p>
-            I have a <a href="https://www.youtube.com/user/hswolff">YouTube</a>{
-              ' '
-            }
-             channel. I make videos about JavaScript, React, and everything
-            related to the web. I&apos;ve been told it&apos;s entertaining.
-          </p>
-          <p>
-            I also <a href="/blog/">blog</a>! Have a look at my latest posts 👇
-          </p>
-        </div>
-
-        <div class="mt-4 sm:my-auto">
-          <Image
-            src={profileImage}
-            alt="Harry Wolff Profile"
-            priority
-            width={LOGO_IMAGE.width}
-            height={LOGO_IMAGE.width}
-          />
-        </div>
+      <div>
+        <Image
+          src={profileImage}
+          alt="Harry Wolff Profile"
+          priority
+          width={176}
+          height={176}
+          class="portrait"
+        />
+        <h1>Howdy! My name is Harry Wolff.</h1>
+        <p>
+          I&apos;m a software engineering manager at{' '}
+          <a href="http://mongodb.com/">MongoDB</a>. I make{' '}
+          <a href="https://www.youtube.com/user/hswolff">YouTube</a> videos about
+          JavaScript, React, and everything related to the web. I&apos;ve been
+          told they&apos;re entertaining.
+        </p>
       </div>
+      {latestNote && <SpeechBubble note={latestNote} />}
     </section>
 
-    <Hr />
-
     {
-      featuredPosts.length > 0 && (
-        <>
-          <section id="featured">
-            <h2>Featured</h2>
-            <ul>
-              {featuredPosts.map(({ data }) => (
-                <Card
-                  href={`/blog/${slugify(data)}/`}
-                  frontmatter={data}
-                  secHeading={false}
-                />
+      olderNotes.length > 0 && (
+        <section class="spine home-section">
+          <h2>Notes</h2>
+          <div>
+            <ul class="entry-list">
+              {olderNotes.slice(0, 3).map(note => (
+                <Note note={note} />
               ))}
             </ul>
-          </section>
-          <Hr />
-        </>
+            <a href="/notes/" class="more text-link">
+              All notes
+            </a>
+          </div>
+        </section>
       )
     }
 
-    <section id="recent-posts">
+    {
+      featuredPosts.length > 0 && (
+        <section class="spine home-section">
+          <h2>Featured</h2>
+          <ul class="entry-list">
+            {featuredPosts.map(({ data }) => (
+              <Card
+                href={`/blog/${slugify(data)}/`}
+                frontmatter={data}
+                secHeading={false}
+              />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="spine home-section">
       <h2>Recent Posts</h2>
-      <ul>
-        {
-          sortedPosts.map(
-            ({ data }, index) =>
-              index < 4 && (
+      <div>
+        <ul class="entry-list">
+          {
+            sortedPosts
+              .slice(0, 4)
+              .map(({ data }) => (
                 <Card
                   href={`/blog/${slugify(data)}/`}
                   frontmatter={data}
                   secHeading={false}
                 />
-              )
-          )
-        }
-      </ul>
-      <div class="all-posts-btn-wrapper">
-        <LinkButton href="/blog/">
-          All Posts
-          <svg xmlns="http://www.w3.org/2000/svg"
-            ><path
-              d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-            ></path>
-          </svg>
-        </LinkButton>
+              ))
+          }
+        </ul>
+        <a href="/blog/" class="more text-link">All posts</a>
       </div>
     </section>
   </main>
@@ -110,42 +105,28 @@ const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
 </Layout>
 
 <style>
-  /* ===== Hero Section ===== */
   #hero {
-    @apply pb-6 pt-8;
+    @apply grid gap-10 pb-16 pt-6 sm:pt-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start lg:gap-16 lg:pb-24;
+  }
+  .portrait {
+    @apply h-32 w-32 rounded-full lg:h-44 lg:w-44;
   }
   #hero h1 {
-    @apply inline-block text-3xl font-bold  sm:text-5xl;
-  }
-  #hero .rss-link {
-    @apply mb-6;
-  }
-  #hero .rss-icon {
-    @apply mb-2 h-6 w-6 scale-110 fill-skin-accent sm:mb-3 sm:scale-125;
+    @apply mt-6 text-3xl font-bold leading-tight tracking-tight;
   }
   #hero p {
-    @apply my-6;
+    @apply mt-4;
   }
-  #hero a {
-    @apply inline-block  text-skin-accent decoration-dashed underline-offset-4 focus-visible:no-underline focus-visible:underline-offset-0;
+  #hero div:first-child > p a {
+    @apply underline decoration-skin-line decoration-2 underline-offset-4 hover:text-skin-accent hover:decoration-current;
   }
-  .social-wrapper {
-    @apply mt-4 flex flex-col sm:flex-row sm:items-center;
+  .home-section {
+    @apply gap-y-6 border-t border-skin-line py-12;
   }
-  .social-links {
-    @apply mb-1 mr-2 whitespace-nowrap sm:mb-0;
+  .home-section h2 {
+    @apply text-xl font-bold leading-snug;
   }
-
-  /* ===== Featured & Recent Posts Sections ===== */
-  #featured,
-  #recent-posts {
-    @apply pb-6 pt-12;
-  }
-  #featured h2,
-  #recent-posts h2 {
-    @apply text-2xl font-semibold tracking-wide;
-  }
-  .all-posts-btn-wrapper {
-    @apply my-8 text-center;
+  .more {
+    @apply mt-8 inline-block font-semibold;
   }
 </style>

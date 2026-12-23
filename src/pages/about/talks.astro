@@ -16,9 +16,11 @@ const sortTagsPost = getSortedPosts(tagPosts);
 <PageLayout title="Talks">
   I've had the great opportunity to talk at a couple of conferences and Meetups
   over the years. The following is a collection of talks that I have given.
+  <ul class="entry-list not-prose mt-10">
   {
     sortTagsPost.map(({ data }) => (
       <Card href={`/blog/${slugify(data)}/`} frontmatter={data} />
     ))
   }
+  </ul>
 </PageLayout>

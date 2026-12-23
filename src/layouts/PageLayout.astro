@@ -19,12 +19,14 @@ const data = frontmatter || Astro.props;
 
 <Layout title={`${data.title} | ${SITE.title}`}>
   <Header activeNav={data.activeNav} />
-  <Breadcrumbs />
-  <main id="main-content">
-    <section id="about" class="prose mb-28 max-w-3xl prose-img:border-0">
-      <h1 class="text-2xl tracking-wider sm:text-3xl">{data.title}</h1>
-      <slot />
-    </section>
+  <main id="main-content" class="shell spine pb-20 pt-6 sm:pt-10">
+    <div class="spine-main">
+      <Breadcrumbs />
+      <h1 class="page-title mb-8">{data.title}</h1>
+      <div class="prose prose-lg max-w-[68ch]">
+        <slot />
+      </div>
+    </div>
   </main>
   <Footer />
 </Layout>

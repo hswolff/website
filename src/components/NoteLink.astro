@@ -1,0 +1,28 @@
+---
+import type { Note } from '@data/notes';
+
+export interface Props {
+  link: NonNullable<Note['link']>;
+}
+
+const { link } = Astro.props;
+const host = new URL(link.url).hostname.replace(/^www\./, '');
+---
+
+<a href={link.url} class="note-link group">
+  <span class="block font-semibold underline-offset-4 group-hover:underline">
+    {link.title}
+  </span>
+  <span class="block text-base opacity-80">{host}</span>
+</a>
+
+<style>
+  .note-link {
+    @apply block rounded-xl bg-skin-card px-4 py-3 leading-snug;
+    overflow-wrap: anywhere;
+  }
+  /* Inside the speech bubble the card is a lighter patch of the same yellow */
+  :global(.bubble) .note-link {
+    background: rgba(255, 255, 255, 0.45);
+  }
+</style>

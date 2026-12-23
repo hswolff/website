@@ -86,6 +86,7 @@ describe('static site e2e behavior', () => {
     [
       'index.html',
       'blog/index.html',
+      'notes/index.html',
       'search/index.html',
       'projects/index.html',
       'uses/index.html',
@@ -118,6 +119,18 @@ describe('static site e2e behavior', () => {
     assert.match(html, /id="theme-btn"/);
     assert.match(html, /aria-expanded="false"/);
     assert.match(html, /alt="Harry Wolff Profile"/);
+  });
+
+  it('homepage leads with the latest note, and its permalinks resolve on /notes/', () => {
+    const home = readDist('index.html');
+    const notes = readDist('notes/index.html');
+
+    assert.match(home, /class="bubble\b/);
+    const permalinks = [...home.matchAll(/href="\/notes\/#([^"]+)"/g)];
+    assert.ok(permalinks.length > 1, 'homepage links to individual notes');
+    for (const [, id] of permalinks) {
+      assert.ok(notes.includes(`id="${id}"`), `/notes/ contains note ${id}`);
+    }
   });
 
   it('global layout keeps SEO and social sharing metadata on shared-layout pages', () => {
